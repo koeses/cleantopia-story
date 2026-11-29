@@ -170,7 +170,7 @@ dialog h2 { font-size: clamp(1.5rem, 6vw, 2.05rem); padding-right: 18px; }
               linear-gradient(to top, #edf4ef, #edf4ef00 25%),
               url("./folded-shirt.webp") right 55% / cover no-repeat; }
 .impact-label { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: .875rem; font-weight: 700; }
-.impact-more { display: inline-flex; align-items: center; gap: 2px; min-height: 30px; margin-block: -4px; padding-inline: 4px; color: var(--blue-hover); background: #edf4efe8; border-radius: 4px; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.impact-more { display: inline-block; min-height: 24px; margin-inline-start: .2em; color: var(--blue-hover); font-size: .875em; font-weight: 650; line-height: 24px; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .coupon-impact h3 { font-size: clamp(1.4rem, 5.2vw, 1.75rem); line-height: 1.23; }
 .coupon-impact p { margin-top: 8px; line-height: 1.5; }
 .coupon-impact .btn { margin-top: 14px; }
