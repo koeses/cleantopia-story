@@ -58,19 +58,22 @@ img { display: block; max-width: 100%; height: auto; }
 .text-btn, .link-btn { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 6px 0; color: var(--blue); font-size: .9375rem; font-weight: 680; text-decoration: underline; text-underline-offset: 4px; }
 .text-btn:hover, .link-btn:hover { text-decoration-thickness: 2px; }
 .stretch { width: 100%; }
-.hero { background: var(--paper); }
-.hero-copy { padding-top: 44px; }
+.hero { position: relative; isolation: isolate; background: var(--paper); }
+.hero-photo { position: absolute; z-index: -2; inset: 0; pointer-events: none; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 58%; }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #f8f7f2 0%, #f8f7f2ed 19%, #f8f7f2ab 48%, #f8f7f208 87%),
+              linear-gradient(to top, #f8f7f2 0%, #f8f7f2f5 15%, #f8f7f2b3 31%, transparent 64%); }
+.hero-layout { padding-block: clamp(58px, 13vw, 98px) 30px; }
 .hero h1 { font-size: clamp(2rem, 9.25vw, 4.65rem); line-height: 1.11; letter-spacing: -.065em; }
 .hero h1 span { color: var(--blue); }
-.hero-benefit { display: flex; align-items: center; gap: 14px; max-width: 420px; margin-top: 24px; padding: 12px 15px; border: 1px solid var(--light); border-radius: 10px; background: var(--sky); line-height: 1.55; }
+.hero-benefit { display: flex; align-items: center; gap: 12px; margin-top: clamp(44px, 14vw, 80px); line-height: 1.55; }
 .hero-benefit .lucide-icon { color: var(--blue); flex: none; }
 .hero-benefit strong { color: var(--blue); font-weight: 780; }
 .hero-disclaimer { color: var(--muted); font-size: .8125rem; margin-top: 8px; }
 .hero-actions { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); align-items: center; gap: 10px; max-width: 420px; margin-top: 16px; }
 .hero-actions .btn { padding-inline: 6px; font-size: .9375rem; }
 .hero-actions .link-btn { justify-content: center; text-align: center; }
-.hero-image { margin-top: 28px; padding-bottom: 24px; }
-.hero-image img { width: 100%; aspect-ratio: 1.62; object-fit: cover; object-position: 50% 44%; border-radius: 4px; }
 .section-intro > p:not(.kicker) { color: var(--muted); max-width: 42ch; font-size: 1rem; line-height: 1.75; margin-top: 24px; }
 .care-layout, .story-layout, .love-layout, .coupon-layout { display: grid; gap: 42px; }
 .care-layout { margin-top: 40px; }
@@ -162,6 +165,10 @@ dialog h2 { font-size: clamp(1.5rem, 6vw, 2.05rem); padding-right: 18px; }
 #coupon-feedback:empty { display: none; }
 #coupon-feedback { margin-top: 8px; }
 .coupon-impact { margin: 0 0 14px; padding: 18px; background: #edf4ef; border-radius: 0 0 12px 12px; color: #183e35; }
+.impact-heading { margin: -18px -18px 0; padding: 18px 18px 6px;
+  background: linear-gradient(90deg, #edf4ef 1%, #edf4eff5 28%, #edf4efbc 54%, #edf4ef12 84%),
+              linear-gradient(to top, #edf4ef, #edf4ef00 25%),
+              url("./folded-shirt.webp") right 55% / cover no-repeat; }
 .impact-label { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: .875rem; font-weight: 700; }
 .coupon-impact h3 { font-size: clamp(1.4rem, 5.2vw, 1.75rem); line-height: 1.23; }
 .coupon-impact p { margin-top: 8px; line-height: 1.5; }
@@ -202,11 +209,10 @@ dialog[open] .ticket { animation: arrive .45s cubic-bezier(.2,.7,.2,1) both; }
   .footer-layout { display: flex; justify-content: space-between; gap: 25px; align-items: start; }
 }
 @media (min-width: 800px) {
-  .hero-layout { display: grid; grid-template-columns: 1fr minmax(0, .95fr); gap: clamp(28px, 5.7vw, 82px); align-items: center; min-height: 670px; padding-block: 65px; }
+  .hero-layout { display: grid; align-items: center; min-height: clamp(540px, 47vw, 680px); padding-block: 65px; }
+  .hero-copy { max-width: 52%; }
+  .hero::before { background: linear-gradient(90deg, #f8f7f2 0%, #f8f7f2f2 22%, #f8f7f2aa 42%, #f8f7f200 70%); }
   .hero h1 { font-size: clamp(3.1rem, 6vw, 4.65rem); }
-  .hero-copy { padding: 0 0 10px; }
-  .hero-image { padding: 0; margin: 0; }
-  .hero-image img { aspect-ratio: 1; object-position: 58% 41%; }
   .hero-benefit { font-size: 1.125rem; margin-top: 28px; }
   .hero-actions { margin-top: 20px; }
 }

@@ -9,7 +9,7 @@
   <title>당신의 옷 이야기 | 크린토피아 캠페인</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./pretendard-campaign.woff?v=coupon-benefit" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./campaign.css?v=love-cleaning">
+  <link rel="stylesheet" href="./campaign.css?v=editorial-photos">
   <script defer src="./campaign-config.js"></script>
   <script defer src="./care.js"></script>
   <script defer src="./app.js?v=love-cleaning"></script>
@@ -61,7 +61,12 @@
   </div></header>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title"><div class="wrap hero-layout">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <picture class="hero-photo" aria-hidden="true">
+        <source media="(max-width: 799px)" srcset="./knit-daylight-small.webp">
+        <img src="./knit-daylight.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-layout">
       <div class="hero-copy">
         <p class="kicker">아끼는 옷 이야기 × 러브클리닝</p>
         <h1 id="hero-title">이 옷에는 어떤<br><span>이야기가 있나요?</span></h1>
@@ -72,7 +77,6 @@
         <div class="hero-actions"><a class="btn primary" href="#story-input-area">사연 남기고 쿠폰 받기</a><a class="link-btn" href="#love">러브클리닝 알아보기</a></div>
         <p class="hero-disclaimer">발표 시연용 쿠폰 · 실제 사용 불가</p>
       </div>
-      <figure class="hero-image"><img src="./suit.webp" alt="부드러운 햇빛 아래 옷걸이에 걸린 남색 정장" width="1122" height="1402" fetchpriority="high"></figure>
     </div></section>
 
     <section class="section story-section" id="story" aria-labelledby="story-title"><div class="wrap story-layout">
@@ -146,8 +150,10 @@
     <p class="kicker">아끼는 옷 이야기 × 러브클리닝</p><h2 id="coupon-title" tabindex="-1" autofocus>체험 쿠폰 발급 완료</h2>
     <div class="ticket coupon-preview"><img src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54"><h3>수거·배달 <span data-benefit>할인 쿠폰</span></h3><div><code id="coupon-code"></code><br>발표 시연용 · 실제 사용 불가</div></div>
     <section class="coupon-impact" aria-labelledby="impact-title">
-      <div class="impact-label"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="19" height="19"><use href="#icon-heart-handshake"></use></svg>러브클리닝 캠페인 제안</div>
-      <h3 id="impact-title">다시 맡긴 옷이<br>이웃의 세탁을 돕는다면?</h3>
+      <div class="impact-heading">
+        <div class="impact-label"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="19" height="19"><use href="#icon-heart-handshake"></use></svg>러브클리닝 캠페인 제안</div>
+        <h3 id="impact-title">다시 맡긴 옷이<br>이웃의 세탁을 돕는다면?</h3>
+      </div>
       <p>이 쿠폰으로 수거·배달 주문을 완료하면 <strong>크린토피아가 비용을 부담해 이웃의 세탁을 지원해요.</strong></p>
       <button class="btn primary stretch" id="try-order" type="button">쿠폰으로 재주문 체험하기</button>
       <div class="order-box" id="order-demo" hidden><h4 id="order-title" tabindex="-1">수거·배달 쿠폰을 적용했어요</h4><button class="btn primary stretch" id="complete-order" type="button">체험 주문 완료하기</button></div>
