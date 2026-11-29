@@ -9,12 +9,49 @@
   <title>당신의 옷 이야기 | 크린토피아 캠페인</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./pretendard-campaign.woff?v=coupon-benefit" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./campaign.css?v=coupon-benefit">
+  <link rel="stylesheet" href="./campaign.css?v=scroll-polish">
   <script defer src="./campaign-config.js"></script>
   <script defer src="./care.js"></script>
-  <script defer src="./app.js?v=coupon-benefit"></script>
+  <script defer src="./app.js?v=scroll-polish"></script>
 </head>
 <body>
+  <!-- Lucide 0.468.0 · see Lucide-LICENSE.txt -->
+  <svg class="icon-sprite" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" /></symbol>
+    <symbol id="icon-package-open" viewBox="0 0 24 24"><path d="M12 22v-9" />
+  <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />
+  <path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" />
+  <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z" /></symbol>
+    <symbol id="icon-washing-machine" viewBox="0 0 24 24"><path d="M3 6h3" />
+  <path d="M17 6h.01" />
+  <rect width="18" height="20" x="3" y="2" rx="2" />
+  <circle cx="12" cy="13" r="5" />
+  <path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5" /></symbol>
+    <symbol id="icon-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" /></symbol>
+    <symbol id="icon-pen-line" viewBox="0 0 24 24"><path d="M12 20h9" />
+  <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M13 5v2" />
+  <path d="M13 17v2" />
+  <path d="M13 11v2" /></symbol>
+    <symbol id="icon-heart-handshake" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+  <path d="m18 15-2-2" />
+  <path d="m15 18-2-2" /></symbol>
+  </svg>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="header"><div class="wrap bar">
     <a class="brand" href="#home"><img src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54"></a>
@@ -37,8 +74,8 @@
 
     <section class="section care-section" id="care" aria-labelledby="care-title"><div class="wrap">
       <div class="section-intro reveal"><p class="kicker">의류 관리 가이드</p><h2 id="care-title">내 옷을 위한<br>세탁 전문가</h2><p>옷을 고르면 세탁부터 보관까지 필요한 관리법을 볼 수 있어요.</p></div>
-      <div class="care-layout reveal">
-        <fieldset class="garments"><legend>어떤 옷을 관리하고 싶나요?</legend><div class="garment-grid">
+      <div class="care-layout">
+        <fieldset class="garments reveal"><legend>어떤 옷을 관리하고 싶나요?</legend><div class="garment-grid">
           <label><input type="radio" name="care-garment" value="셔츠" checked><span>셔츠</span></label>
           <label><input type="radio" name="care-garment" value="니트"><span>니트</span></label>
           <label><input type="radio" name="care-garment" value="코트"><span>코트</span></label>
@@ -46,7 +83,7 @@
           <label><input type="radio" name="care-garment" value="정장"><span>정장</span></label>
           <label><input type="radio" name="care-garment" value="데님"><span>데님</span></label>
         </div><p class="hint">같은 종류의 옷도 소재에 따라 관리법이 달라요. 옷 안쪽의 취급 표시를 먼저 확인해주세요.</p></fieldset>
-        <div class="care-guide" id="care-guide" aria-labelledby="care-result"><h3 id="care-result" aria-live="polite">셔츠 관리 가이드</h3><dl id="care-tips">
+        <div class="care-guide reveal" id="care-guide" aria-labelledby="care-result"><h3 id="care-result" aria-live="polite">셔츠 관리 가이드</h3><dl id="care-tips">
           <div><dt>세탁</dt><dd>물세탁이 가능한 셔츠는 취급 표시의 온도와 코스를 따르고, 비슷한 색끼리 세탁하세요.</dd></div>
           <div><dt>건조·보관</dt><dd>형태를 가볍게 펴서 통풍이 잘되는 곳에서 말리고, 완전히 마르면 옷걸이에 보관하세요.</dd></div>
           <div><dt>소재 보호</dt><dd>목과 소매의 얼룩을 세게 문지르지 말고, 표백제는 취급 표시가 허용할 때만 사용하세요.</dd></div>
@@ -81,7 +118,7 @@
 
     <section class="section love-section" id="love" aria-labelledby="love-title"><div class="wrap love-layout">
       <div class="section-intro reveal"><p class="kicker">러브클리닝</p><h2 id="love-title">깨끗함의 가치를,<br>더 많은 사람에게.</h2><p>러브클리닝은 이웃과 단체에 세탁을 지원하는 크린토피아의 사회공헌 활동입니다.</p><a class="link-btn" href="https://www.cleantopia.com/kr/company/society.do" target="_blank" rel="noopener">공식 러브클리닝 소개 <span class="visually-hidden">(새 탭)</span></a></div>
-      <div class="love-process reveal"><h3>이 캠페인이 제안하는 연결</h3><ol><li><strong>아끼는 옷의 기억을 나눠요</strong><p>의류 관리 카드에서 시작한 이야기를 남겨요.</p></li><li><strong>쿠폰으로 다시 만나요</strong><p>쿠폰을 다음 수거·배달 주문에 사용해요.</p></li><li><strong>이웃의 깨끗한 하루로 이어져요</strong><p>쿠폰을 쓴 주문이 완료되면 회사의 예산으로 세탁을 지원하는 방식이에요.</p></li></ol><a class="btn light" href="#coupon" id="love-next">체험 쿠폰 알아보기</a></div>
+      <div class="love-process"><h3 class="reveal">이 캠페인이 제안하는 연결</h3><ol><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-pen-line"></use></svg><div><strong>아끼는 옷의 기억을 나눠요</strong><p>의류 관리 카드에서 시작한 이야기를 남겨요.</p></div></li><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-ticket"></use></svg><div><strong>쿠폰으로 다시 만나요</strong><p>쿠폰을 다음 수거·배달 주문에 사용해요.</p></div></li><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-heart-handshake"></use></svg><div><strong>이웃의 깨끗한 하루로 이어져요</strong><p>쿠폰을 쓴 주문이 완료되면 회사의 예산으로 세탁을 지원하는 방식이에요.</p></div></li></ol><a class="btn light reveal" href="#coupon" id="love-next">체험 쿠폰 알아보기</a></div>
     </div></section>
 
     <section class="section coupon-section" id="coupon" aria-labelledby="coupon-section-title"><div class="wrap coupon-layout">
@@ -91,13 +128,13 @@
 
     <section class="section delivery-section" id="delivery" aria-labelledby="delivery-title"><div class="wrap">
       <div class="section-intro reveal"><p class="kicker">수거·배달 서비스</p><h2 id="delivery-title">집에서 맡기고,<br>집에서 받아요.</h2><p>세탁이 필요한 날, 수거부터 배송까지 앱에서 확인할 수 있어요.</p></div>
-      <ol class="delivery-steps reveal">
-        <li><strong>수거 신청</strong><p>앱에서 이용할 매장과 수거 일정을 선택해요.</p></li>
-        <li><strong>세탁물 전달</strong><p>예약한 장소에서 세탁물을 전달해요.</p></li>
-        <li><strong>전문 세탁</strong><p>세탁물을 확인한 뒤 품목에 맞게 관리해요.</p></li>
-        <li><strong>깨끗한 의류 배송</strong><p>세탁이 끝난 옷을 지정한 장소에서 받아요.</p></li>
+      <ol class="delivery-steps">
+        <li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-calendar-days"></use></svg><strong>수거 신청</strong><p>앱에서 이용할 매장과 수거 일정을 선택해요.</p></li>
+        <li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-package-open"></use></svg><strong>세탁물 전달</strong><p>예약한 장소에서 세탁물을 전달해요.</p></li>
+        <li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-washing-machine"></use></svg><strong>전문 세탁</strong><p>세탁물을 확인한 뒤 품목에 맞게 관리해요.</p></li>
+        <li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-truck"></use></svg><strong>깨끗한 의류 배송</strong><p>세탁이 끝난 옷을 지정한 장소에서 받아요.</p></li>
       </ol>
-      <a class="btn primary" href="https://www.cleantopia.com/kr/laundry/collect_delivery.do" target="_blank" rel="noopener">공식 수거·배달 서비스 알아보기 <span class="visually-hidden">(새 탭)</span></a>
+      <a class="btn primary reveal" href="https://www.cleantopia.com/kr/laundry/collect_delivery.do" target="_blank" rel="noopener">공식 수거·배달 서비스 알아보기 <span class="visually-hidden">(새 탭)</span></a>
     </div></section>
   </main>
 

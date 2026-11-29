@@ -318,13 +318,23 @@
   renderRecord();
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-in');
-          observer.unobserve(entry.target);
-        }
+      const nextDelayBySection = new Map();
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        const section = target.closest('section');
+        const delay = nextDelayBySection.get(section) ?? 0;
+        target.style.setProperty('--reveal-delay', delay + 'ms');
+        target.classList.replace('reveal-pending', 'animate-in');
+        nextDelayBySection.set(section, delay + 100);
+        observer.unobserve(target);
       }
-    }, { threshold: 0.07 });
-    for (const element of document.querySelectorAll('.reveal')) observer.observe(element);
+    }, { threshold: 0.04 });
+
+    for (const element of document.querySelectorAll('.reveal')) {
+      // Keep the first screen and any content above a direct section link visible.
+      if (element.getBoundingClientRect().top < window.innerHeight - 24) continue;
+      observer.observe(element);
+      element.classList.add('reveal-pending');
+    }
   }
 })();
