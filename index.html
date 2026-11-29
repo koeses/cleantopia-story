@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f7f2">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="아끼는 옷의 관리법을 보고 사연을 남기면 수거·배달 체험 쿠폰을 받을 수 있어요. 크린토피아 IMC 캠페인 발표용 체험입니다.">
+  <meta name="description" content="옷에 담긴 사연을 남기고 수거·배달 쿠폰과 러브클리닝 캠페인을 체험해 보세요. 크린토피아 IMC 캠페인 발표용 체험입니다.">
   <title>당신의 옷 이야기 | 크린토피아 캠페인</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./pretendard-campaign.woff?v=coupon-benefit" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./campaign.css?v=story-qr">
+  <link rel="stylesheet" href="./campaign.css?v=love-cleaning">
   <script defer src="./campaign-config.js"></script>
   <script defer src="./care.js"></script>
-  <script defer src="./app.js?v=story-qr"></script>
+  <script defer src="./app.js?v=love-cleaning"></script>
 </head>
 <body>
   <!-- Lucide 0.468.0 · see Lucide-LICENSE.txt -->
@@ -55,7 +55,7 @@
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="header"><div class="wrap bar">
     <a class="brand" href="#home"><img src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54"></a>
-    <nav aria-label="캠페인 메뉴"><a href="#care">옷 관리법</a><a href="#story-input-area">사연 남기기</a><a href="#delivery">수거·배달</a></nav>
+    <nav aria-label="캠페인 메뉴"><a href="#story-input-area">사연 남기기</a><a href="#love">러브클리닝</a><a href="#delivery">수거·배달</a></nav>
     <span class="demo-label">발표용 체험</span>
     <button class="text-btn header-coupon" id="my-coupon" type="button" hidden>내 쿠폰</button>
   </div></header>
@@ -63,36 +63,16 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title"><div class="wrap hero-layout">
       <div class="hero-copy">
-        <p class="kicker">내 곁의 친근한 세탁 전문가</p>
+        <p class="kicker">아끼는 옷 이야기 × 러브클리닝</p>
         <h1 id="hero-title">이 옷에는 어떤<br><span>이야기가 있나요?</span></h1>
         <div class="hero-benefit">
           <svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-ticket"></use></svg>
           <p>사연을 한두 줄 남기면<br><strong>수거·배달 할인 쿠폰</strong>을 바로 드려요.</p>
         </div>
-        <div class="hero-actions"><a class="btn primary" href="#story-input-area">사연 남기고 쿠폰 받기</a><a class="link-btn" href="#care">내 옷 관리법 보기</a></div>
+        <div class="hero-actions"><a class="btn primary" href="#story-input-area">사연 남기고 쿠폰 받기</a><a class="link-btn" href="#love">러브클리닝 알아보기</a></div>
         <p class="hero-disclaimer">발표 시연용 쿠폰 · 실제 사용 불가</p>
       </div>
       <figure class="hero-image"><img src="./suit.webp" alt="부드러운 햇빛 아래 옷걸이에 걸린 남색 정장" width="1122" height="1402" fetchpriority="high"></figure>
-    </div></section>
-
-    <section class="section care-section" id="care" aria-labelledby="care-title"><div class="wrap">
-      <div class="section-intro reveal"><p class="kicker">의류 관리 가이드</p><h2 id="care-title">내 옷을 위한<br>세탁 전문가</h2><p>옷을 고르면 세탁부터 보관까지 필요한 관리법을 볼 수 있어요.</p></div>
-      <div class="care-layout">
-        <fieldset class="garments reveal"><legend>어떤 옷을 관리하고 싶나요?</legend><div class="garment-grid">
-          <label><input type="radio" name="care-garment" value="셔츠" checked><span>셔츠</span></label>
-          <label><input type="radio" name="care-garment" value="니트"><span>니트</span></label>
-          <label><input type="radio" name="care-garment" value="코트"><span>코트</span></label>
-          <label><input type="radio" name="care-garment" value="패딩"><span>패딩</span></label>
-          <label><input type="radio" name="care-garment" value="정장"><span>정장</span></label>
-          <label><input type="radio" name="care-garment" value="데님"><span>데님</span></label>
-        </div><p class="hint">같은 종류의 옷도 소재에 따라 관리법이 달라요. 옷 안쪽의 취급 표시를 먼저 확인해주세요.</p></fieldset>
-        <div class="care-guide reveal" id="care-guide" aria-labelledby="care-result"><h3 id="care-result" aria-live="polite">셔츠 관리 가이드</h3><dl id="care-tips">
-          <div><dt>세탁</dt><dd>물세탁이 가능한 셔츠는 취급 표시의 온도와 코스를 따르고, 비슷한 색끼리 세탁하세요.</dd></div>
-          <div><dt>건조·보관</dt><dd>형태를 가볍게 펴서 통풍이 잘되는 곳에서 말리고, 완전히 마르면 옷걸이에 보관하세요.</dd></div>
-          <div><dt>소재 보호</dt><dd>목과 소매의 얼룩을 세게 문지르지 말고, 표백제는 취급 표시가 허용할 때만 사용하세요.</dd></div>
-          <div><dt>전문 세탁</dt><dd>실크 셔츠나 빠지지 않는 얼룩은 소재와 얼룩 종류를 알려주고 상담하세요.</dd></div>
-        </dl><a class="link-btn" id="care-to-story" href="#story-input-area">이 옷의 사연 남기고 쿠폰 받기</a></div>
-      </div>
     </div></section>
 
     <section class="section story-section" id="story" aria-labelledby="story-title"><div class="wrap story-layout">
@@ -110,7 +90,7 @@
         </form>
         <div class="success" id="story-success" hidden>
           <p class="kicker">사연 등록 완료</p><h3 id="success-title" tabindex="-1">체험 쿠폰을 드렸어요.</h3>
-          <p class="success-benefit">다음 수거·배달 할인 쿠폰을 확인해 보세요.</p>
+          <p class="success-benefit">러브클리닝 캠페인 제안에서는 이 쿠폰으로 수거·배달 주문을 완료하면 크린토피아가 이웃의 세탁을 지원해요.</p>
           <button class="btn primary stretch" data-open-coupon type="button">받은 체험 쿠폰 보기</button>
           <a class="link-btn" href="#love">러브클리닝으로 이어지는 이야기</a>
           <div class="saved"><strong id="saved-title"></strong><span id="saved-garment"></span><blockquote id="saved-story"></blockquote></div>
@@ -121,7 +101,7 @@
 
     <section class="section love-section" id="love" aria-labelledby="love-title"><div class="wrap love-layout">
       <div class="section-intro reveal"><p class="kicker">러브클리닝</p><h2 id="love-title">깨끗함의 가치를,<br>더 많은 사람에게.</h2><p>러브클리닝은 이웃과 단체에 세탁을 지원하는 크린토피아의 사회공헌 활동입니다.</p><a class="link-btn" href="https://www.cleantopia.com/kr/company/society.do" target="_blank" rel="noopener">공식 러브클리닝 소개 <span class="visually-hidden">(새 탭)</span></a></div>
-      <div class="love-process"><h3 class="reveal">이 캠페인이 제안하는 연결</h3><ol><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-pen-line"></use></svg><div><strong>아끼는 옷의 기억을 나눠요</strong><p>의류 관리 카드에서 시작한 이야기를 남겨요.</p></div></li><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-ticket"></use></svg><div><strong>쿠폰으로 다시 만나요</strong><p>쿠폰을 다음 수거·배달 주문에 사용해요.</p></div></li><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-heart-handshake"></use></svg><div><strong>이웃의 깨끗한 하루로 이어져요</strong><p>쿠폰을 쓴 주문이 완료되면 회사의 예산으로 세탁을 지원하는 방식이에요.</p></div></li></ol><a class="btn light reveal" href="#coupon" id="love-next">체험 쿠폰 알아보기</a></div>
+      <div class="love-process"><h3 class="reveal">우리의 캠페인 제안</h3><ol><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-pen-line"></use></svg><div><strong>아끼는 옷의 기억을 나눠요</strong><p>의류 관리 카드에서 시작한 이야기를 남겨요.</p></div></li><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-ticket"></use></svg><div><strong>쿠폰으로 다시 만나요</strong><p>쿠폰을 다음 수거·배달 주문에 사용해요.</p></div></li><li class="reveal"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-heart-handshake"></use></svg><div><strong>이웃의 깨끗한 하루로 이어져요</strong><p>쿠폰을 쓴 주문이 완료되면 회사의 예산으로 세탁을 지원하는 방식이에요.</p></div></li></ol><a class="btn light reveal" href="#coupon" id="love-next">체험 쿠폰 알아보기</a></div>
     </div></section>
 
     <section class="section coupon-section" id="coupon" aria-labelledby="coupon-section-title"><div class="wrap coupon-layout">
@@ -139,19 +119,42 @@
       </ol>
       <a class="btn primary reveal" href="https://www.cleantopia.com/kr/laundry/collect_delivery.do" target="_blank" rel="noopener">공식 수거·배달 서비스 알아보기 <span class="visually-hidden">(새 탭)</span></a>
     </div></section>
+    <section class="section care-section" id="care" aria-labelledby="care-title"><div class="wrap">
+      <div class="section-intro reveal"><p class="kicker">내 곁의 친근한 세탁 전문가</p><h2 id="care-title">내 옷 관리법</h2><p>옷을 고르면 세탁부터 보관까지 필요한 관리법을 볼 수 있어요.</p></div>
+      <div class="care-layout">
+        <fieldset class="garments reveal"><legend>어떤 옷을 관리하고 싶나요?</legend><div class="garment-grid">
+          <label><input type="radio" name="care-garment" value="셔츠" checked><span>셔츠</span></label>
+          <label><input type="radio" name="care-garment" value="니트"><span>니트</span></label>
+          <label><input type="radio" name="care-garment" value="코트"><span>코트</span></label>
+          <label><input type="radio" name="care-garment" value="패딩"><span>패딩</span></label>
+          <label><input type="radio" name="care-garment" value="정장"><span>정장</span></label>
+          <label><input type="radio" name="care-garment" value="데님"><span>데님</span></label>
+        </div><p class="hint">같은 종류의 옷도 소재에 따라 관리법이 달라요. 옷 안쪽의 취급 표시를 먼저 확인해주세요.</p></fieldset>
+        <div class="care-guide reveal" id="care-guide" aria-labelledby="care-result"><h3 id="care-result" aria-live="polite">셔츠 관리 가이드</h3><dl id="care-tips">
+          <div><dt>세탁</dt><dd>물세탁이 가능한 셔츠는 취급 표시의 온도와 코스를 따르고, 비슷한 색끼리 세탁하세요.</dd></div>
+          <div><dt>건조·보관</dt><dd>형태를 가볍게 펴서 통풍이 잘되는 곳에서 말리고, 완전히 마르면 옷걸이에 보관하세요.</dd></div>
+          <div><dt>소재 보호</dt><dd>목과 소매의 얼룩을 세게 문지르지 말고, 표백제는 취급 표시가 허용할 때만 사용하세요.</dd></div>
+          <div><dt>전문 세탁</dt><dd>실크 셔츠나 빠지지 않는 얼룩은 소재와 얼룩 종류를 알려주고 상담하세요.</dd></div>
+        </dl><a class="link-btn" id="care-to-story" href="#story-input-area">이 옷의 사연 남기고 쿠폰 받기</a></div>
+      </div>
+    </div></section>
   </main>
 
-  <footer class="footer"><div class="wrap footer-layout"><div><img class="footer-logo" src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54" loading="lazy"><p>마케팅커뮤니케이션 수업의 비공식 캠페인 시연입니다.<br>실제 주문·기부·할인은 발생하지 않습니다.</p></div><div class="footer-actions"><button class="text-btn" id="share-link" type="button">사이트 주소 복사</button><button class="text-btn" id="clear-data" type="button" hidden>내 체험 기록 지우기</button></div></div></footer>
+  <footer class="footer"><div class="wrap footer-layout"><div><img class="footer-logo" src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54" loading="lazy"><p>마케팅커뮤니케이션 수업의 비공식 캠페인 시연입니다.<br>실제 주문·기부·할인은 발생하지 않습니다.</p></div><div class="footer-actions"><a class="link-btn" href="#care">내 옷 관리법 보기</a><button class="text-btn" id="share-link" type="button">사이트 주소 복사</button><button class="text-btn" id="clear-data" type="button" hidden>내 체험 기록 지우기</button></div></div></footer>
 
   <dialog id="coupon-dialog" aria-labelledby="coupon-title"><button class="close" data-close="coupon-dialog" type="button" aria-label="쿠폰 닫기">×</button>
-    <p class="kicker">아끼는 옷 이야기</p><h2 id="coupon-title" tabindex="-1" autofocus>체험 쿠폰 발급 완료</h2>
-    <div class="ticket coupon-preview"><img src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54"><h3>다음 수거·배달<br><span data-benefit>할인 쿠폰</span></h3><div><code id="coupon-code"></code><br>발표 시연용 · 실제 사용 불가</div></div>
-    <div class="dialog-buttons"><button id="save-coupon" class="btn primary" type="button">쿠폰 이미지 저장</button><button id="copy-coupon" class="btn outline" type="button">쿠폰 코드 복사</button></div>
+    <p class="kicker">아끼는 옷 이야기 × 러브클리닝</p><h2 id="coupon-title" tabindex="-1" autofocus>체험 쿠폰 발급 완료</h2>
+    <div class="ticket coupon-preview"><img src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54"><h3>수거·배달 <span data-benefit>할인 쿠폰</span></h3><div><code id="coupon-code"></code><br>발표 시연용 · 실제 사용 불가</div></div>
+    <section class="coupon-impact" aria-labelledby="impact-title">
+      <div class="impact-label"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="19" height="19"><use href="#icon-heart-handshake"></use></svg>러브클리닝 캠페인 제안</div>
+      <h3 id="impact-title">다시 맡긴 옷이<br>이웃의 세탁을 돕는다면?</h3>
+      <p>이 쿠폰으로 수거·배달 주문을 완료하면 <strong>크린토피아가 비용을 부담해 이웃의 세탁을 지원해요.</strong></p>
+      <button class="btn primary stretch" id="try-order" type="button">쿠폰으로 재주문 체험하기</button>
+      <div class="order-box" id="order-demo" hidden><h4 id="order-title" tabindex="-1">수거·배달 쿠폰을 적용했어요</h4><button class="btn primary stretch" id="complete-order" type="button">체험 주문 완료하기</button></div>
+      <div class="order-box" id="order-complete" hidden><h4 id="order-complete-title" tabindex="-1">체험 주문이 완료됐어요</h4><p>캠페인 제안에서는 이때 크린토피아가 러브클리닝을 통해 이웃의 세탁을 지원해요.</p><p class="hint">발표 시연으로 실제 주문이나 기부는 발생하지 않아요.</p></div>
+    </section>
+    <div class="dialog-buttons"><button id="save-coupon" class="btn outline" type="button">쿠폰 이미지 저장</button><button id="copy-coupon" class="btn outline" type="button">쿠폰 코드 복사</button></div>
     <p id="coupon-feedback" class="hint" role="status"></p>
-    <div class="coupon-impact"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="22" height="22"><use href="#icon-heart-handshake"></use></svg><p><strong>러브클리닝 캠페인 제안</strong>이 쿠폰을 쓴 주문이 완료되면 크린토피아가 이웃의 세탁을 지원하는 방식이에요.</p></div>
-    <button class="text-btn" id="try-order" type="button">쿠폰 사용 흐름 체험하기</button>
-    <div class="order-box" id="order-demo" hidden><h3 id="order-title" tabindex="-1">다음 수거·배달 주문</h3><p>쿠폰을 쓴 주문이 완료되면 회사의 세탁 지원으로 이어지는 제안이에요.</p><button class="btn primary stretch" id="complete-order" type="button">주문 완료 체험하기</button></div>
-    <div class="order-box" id="order-complete" hidden><h3 id="order-complete-title" tabindex="-1">주문 완료를 체험했어요</h3><p>제안한 캠페인에서는 이 시점에 기업의 러브클리닝 지원으로 이어져요.</p><p class="hint">시연 화면으로 실제 적립·기부는 발생하지 않습니다.</p></div>
   </dialog>
   <dialog id="clear-dialog" aria-labelledby="clear-title"><h2 id="clear-title">체험 기록을 지울까요?</h2><p class="dialog-intro">이 브라우저의 사연과 쿠폰을 함께 지워요.</p><div class="dialog-buttons"><button class="btn outline" data-close="clear-dialog" type="button">취소</button><button class="btn primary" id="confirm-clear" type="button">기록 지우기</button></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

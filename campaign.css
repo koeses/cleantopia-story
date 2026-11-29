@@ -161,14 +161,19 @@ dialog h2 { font-size: clamp(1.5rem, 6vw, 2.05rem); padding-right: 18px; }
 .dialog-buttons .btn { padding-inline: 4px; font-size: .875rem; }
 #coupon-feedback:empty { display: none; }
 #coupon-feedback { margin-top: 8px; }
-.coupon-impact { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; margin-top: 16px; padding: 12px 13px; border: 1px solid var(--light); border-radius: 8px; color: var(--muted); font-size: .875rem; line-height: 1.5; }
-.coupon-impact .lucide-icon { color: var(--blue); margin-top: 2px; }
-.coupon-impact strong { display: block; margin-bottom: 2px; color: var(--navy); }
-#try-order { margin-top: 4px; }
-.order-box { margin-top: 8px; padding: 14px; background: var(--sky); border-radius: 8px; }
-.order-box h3 { font-size: 1.2rem; }
-.order-box p { margin-top: 8px; }
-.order-box .btn { margin-top: 12px; }
+.coupon-impact { margin: 0 0 14px; padding: 18px; background: #edf4ef; border-radius: 0 0 12px 12px; color: #183e35; }
+.impact-label { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: .875rem; font-weight: 700; }
+.coupon-impact h3 { font-size: clamp(1.4rem, 5.2vw, 1.75rem); line-height: 1.23; }
+.coupon-impact p { margin-top: 8px; line-height: 1.5; }
+.coupon-impact .btn { margin-top: 14px; }
+.order-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid #b7cec1; }
+.order-box h4 { margin: 0; font-size: 1.05rem; }
+#coupon-dialog .ticket { margin: 12px 0 0; padding: 16px 18px; border-radius: 12px 12px 0 0; }
+.ticket h3 { margin-top: 9px; font-size: 1.4rem; }
+.ticket h3 span { font-size: inherit; }
+.ticket > div { margin-top: 10px; padding-top: 8px; }
+.ticket img { width: 100px; }
+#coupon-dialog .kicker { margin-bottom: 8px; }
 .toast { position: fixed; z-index: 50; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: var(--navy); color: white; padding: 12px 17px; border-radius: 8px; box-shadow: 0 6px 25px #13294930; text-align: center; }
 .noscript { padding: 15px; }
 .icon-sprite { position: absolute; overflow: hidden; }

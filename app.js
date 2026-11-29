@@ -288,6 +288,11 @@
       ctx.fillText(code, 102, 745);
       ctx.font = '500 30px Pretendard, sans-serif';
       ctx.fillText('발표 시연용 · 실제 사용 불가', 102, 814);
+      ctx.fillStyle = '#183e35';
+      ctx.font = '700 28px Pretendard, sans-serif';
+      ctx.fillText('러브클리닝 캠페인 제안', 60, 1006);
+      ctx.font = '500 25px Pretendard, sans-serif';
+      ctx.fillText('쿠폰을 쓴 주문이 완료되면 크린토피아가 이웃의 세탁을 지원해요.', 60, 1052, 780);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw new Error('Image not available');
       const url = URL.createObjectURL(blob);
