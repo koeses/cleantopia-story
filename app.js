@@ -82,7 +82,7 @@
     byId('love-next').textContent = record ? '내 체험 쿠폰 이어보기' : '체험 쿠폰 알아보기';
     byId('coupon-status').textContent = record
       ? '체험 쿠폰이 준비됐어요. 코드를 복사하거나 이미지로 간직할 수 있어요.'
-      : '사연을 남기면 수거·배달 재이용 쿠폰을 체험할 수 있어요.';
+      : '사연을 남기면 다음 수거·배달 시연용 할인 쿠폰을 받을 수 있어요.';
     if (!record) {
       for (const id of ['saved-title', 'saved-garment', 'saved-story', 'coupon-code', 'coupon-feedback']) {
         byId(id).textContent = '';
@@ -191,8 +191,9 @@
     openDialog(couponDialog);
   }
 
-  byId('view-coupon').addEventListener('click', showCoupon);
-  byId('my-coupon').addEventListener('click', showCoupon);
+  for (const button of document.querySelectorAll('#view-coupon, #my-coupon, [data-open-coupon]')) {
+    button.addEventListener('click', showCoupon);
+  }
   byId('try-order').addEventListener('click', () => {
     byId('order-demo').hidden = false;
     byId('try-order').hidden = true;

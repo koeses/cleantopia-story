@@ -8,11 +8,11 @@
   <meta name="description" content="아끼는 옷의 관리법을 확인하고 옷에 담긴 이야기를 남겨보세요. 크린토피아 IMC 캠페인 발표용 체험입니다.">
   <title>당신의 옷 이야기 | 크린토피아 캠페인</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./pretendard-campaign.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./campaign.css">
+  <link rel="preload" href="./pretendard-campaign.woff?v=coupon-benefit" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./campaign.css?v=coupon-benefit">
   <script defer src="./campaign-config.js"></script>
   <script defer src="./care.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=coupon-benefit"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -28,8 +28,9 @@
       <div class="hero-copy">
         <p class="kicker">내 곁의 친근한 세탁 전문가</p>
         <h1 id="hero-title">당신의 옷에는,<br>당신의 이야기가<br class="large-only"> <span>있습니다.</span></h1>
-        <p class="lead">소중한 순간이 담긴 옷.<br>크린토피아가 깨끗함을 넘어<br class="small-only"> 그 순간까지 함께 관리합니다.</p>
-        <div class="hero-actions"><a class="btn primary" href="#care">내 옷 관리법 알아보기</a><a class="btn outline" href="#story">나의 이야기 남기기</a></div>
+        <p class="lead hero-benefit">아끼는 옷 이야기를 한두 줄 남기면<br><strong>다음 수거·배달 할인 쿠폰</strong>을 드려요.</p>
+        <div class="hero-actions"><a class="btn primary" href="#story">사연 남기고 쿠폰 받기</a><a class="btn outline" href="#care">내 옷 관리법 보기</a></div>
+        <p class="hero-disclaimer">발표 시연용 쿠폰 · 실제 사용 불가</p>
       </div>
       <figure class="hero-image"><img src="./suit.webp" alt="부드러운 햇빛 아래 옷걸이에 걸린 남색 정장" width="1122" height="1402" fetchpriority="high"><figcaption>아끼는 옷 이야기</figcaption></figure>
     </div></section>
@@ -55,7 +56,7 @@
     </div></section>
 
     <section class="section story-section" id="story" aria-labelledby="story-title"><div class="wrap story-layout">
-      <div class="section-intro reveal"><p class="kicker">옷에 담긴 이야기</p><h2 id="story-title">오래 간직하고<br>싶은 옷이 있나요?</h2><p>어떤 날에 입었는지, 왜 지금까지 간직하는지.<br>한두 줄이면 충분해요.</p>
+      <div class="section-intro reveal"><p class="kicker">옷에 담긴 이야기</p><h2 id="story-title">오래 간직하고<br>싶은 옷이 있나요?</h2><p>어떤 날에 입었는지, 왜 아직 간직하는지 한두 줄로 남겨주세요. 제출하면 다음 수거·배달 체험 쿠폰이 바로 발급돼요.</p>
         <blockquote class="sample">“첫 면접 날 아버지가 건네주신 정장이에요.<br>입을 때마다 그날의 응원이 생각나요.”</blockquote>
       </div>
       <div class="form-card reveal" id="story-input-area">
@@ -65,12 +66,15 @@
           <div class="field"><label for="story-garment">의류 종류</label><select id="story-garment" name="garment" required><option>셔츠</option><option>니트</option><option>코트</option><option>패딩</option><option selected>정장</option><option>데님</option><option>그 밖의 옷</option></select></div>
           <div class="field"><label for="story-text">옷에 담긴 추억과 사연</label><textarea id="story-text" name="story" minlength="5" maxlength="300" rows="4" required aria-describedby="story-guidance story-error" placeholder="예. 부모님이 선물해주신 코트예요. 추운 날 입으면 그때가 생각나요."></textarea><div class="field-meta"><span id="story-guidance">5자 이상 적어주세요.</span><span><span id="char-count">0</span> / 300</span></div><p id="story-error" class="error" role="alert" hidden></p></div>
           <p class="hint form-note">이름이나 연락처는 적지 말아주세요. 사연은 이 브라우저에만 저장되며 서버로 전송되지 않아요.</p>
-          <button class="btn primary stretch" type="submit">사연 남기기</button>
+          <button class="btn primary stretch" type="submit">사연 남기고 체험 쿠폰 받기</button>
         </form>
         <div class="success" id="story-success" hidden>
-          <p class="kicker">사연을 담아두었어요</p><h3 id="success-title" tabindex="-1">소중한 이야기를<br>들려주셔서 고마워요.</h3>
+          <p class="kicker">사연 등록 완료</p><h3 id="success-title" tabindex="-1">체험 쿠폰을 드렸어요.</h3>
+          <p class="success-benefit">다음 수거·배달 할인 쿠폰을 확인해 보세요.</p>
+          <button class="btn primary stretch" data-open-coupon type="button">받은 체험 쿠폰 보기</button>
+          <a class="link-btn" href="#love">러브클리닝으로 이어지는 이야기</a>
           <div class="saved"><strong id="saved-title"></strong><span id="saved-garment"></span><blockquote id="saved-story"></blockquote></div>
-          <p class="hint" id="storage-note"></p><a class="btn primary stretch" href="#love">러브클리닝 이야기 이어보기</a><button class="text-btn" id="edit-story" type="button">이야기 수정하기</button>
+          <p class="hint" id="storage-note"></p><button class="text-btn" id="edit-story" type="button">이야기 수정하기</button>
         </div>
       </div>
     </div></section>
@@ -81,7 +85,7 @@
     </div></section>
 
     <section class="section coupon-section" id="coupon" aria-labelledby="coupon-section-title"><div class="wrap coupon-layout">
-      <div class="section-intro reveal"><p class="kicker">다음 만남을 위한 혜택</p><h2 id="coupon-section-title">다시 맡기는 날에<br>꺼내 쓰는 쿠폰.</h2><p id="coupon-status" aria-live="polite">사연을 남기면 수거·배달 재이용 쿠폰을 체험할 수 있어요.</p><a href="#story" id="coupon-start" class="btn primary">나의 이야기 남기기</a><button id="view-coupon" class="btn primary" type="button" hidden>내 체험 쿠폰 열기</button></div>
+      <div class="section-intro reveal"><p class="kicker">다음 만남을 위한 혜택</p><h2 id="coupon-section-title">다시 맡기는 날에<br>꺼내 쓰는 쿠폰.</h2><p id="coupon-status" aria-live="polite">사연을 남기면 다음 수거·배달 시연용 할인 쿠폰을 받을 수 있어요.</p><a href="#story" id="coupon-start" class="btn primary">사연 남기고 쿠폰 받기</a><button id="view-coupon" class="btn primary" type="button" hidden>내 체험 쿠폰 열기</button></div>
       <div class="coupon-preview reveal" aria-label="수거·배달 체험 쿠폰 미리보기"><p>크린토피아</p><h3>다음 수거·배달<br><span data-benefit>할인 쿠폰</span></h3><div>발표 시연용 · 실제 사용 불가</div></div>
     </div></section>
 

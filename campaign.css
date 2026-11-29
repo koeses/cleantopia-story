@@ -1,6 +1,6 @@
 @font-face {
   font-family: Pretendard;
-  src: url("./pretendard-campaign.woff") format("woff");
+  src: url("./pretendard-campaign.woff?v=coupon-benefit") format("woff");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -62,8 +62,10 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-copy { padding-top: 38px; }
 .hero h1 { font-size: clamp(2rem, 9.25vw, 4.65rem); line-height: 1.11; letter-spacing: -.065em; }
 .hero h1 span { color: var(--blue); }
+.hero-benefit strong { color: var(--blue); font-weight: 750; }
+.hero-disclaimer { color: var(--muted); font-size: .8125rem; margin-top: 8px; }
 .hero .lead { color: var(--muted); margin-top: 18px; font-size: 1.0625rem; line-height: 1.6; }
-.hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+.hero-actions { display: grid; grid-template-columns: 1.18fr 1fr; gap: 8px; margin-top: 20px; }
 .hero-actions .btn { padding-inline: 5px; font-size: .9375rem; }
 .hero-image { margin-top: 25px; padding-bottom: 18px; }
 .hero-image img { width: 100%; aspect-ratio: 1.56; object-fit: cover; object-position: 50% 35%; border-radius: 3px; }
@@ -102,6 +104,8 @@ img { display: block; max-width: 100%; height: auto; }
 .field-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .875rem; padding-top: 6px; }
 .error { color: #9f1e2f; font-size: .875rem; margin-top: 8px; }
 .form-note { margin: 18px 0 14px; }
+.success-benefit { color: var(--muted); margin-top: 10px; }
+.success .link-btn { margin-top: 6px; }
 .success h3 { font-size: clamp(1.6rem, 6vw, 2.5rem); }
 .saved { margin: 22px 0 12px; padding: 16px; border-radius: var(--radius); background: var(--sky); }
 .saved strong { display: block; }
