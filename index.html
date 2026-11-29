@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f7f2">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="아끼는 옷의 관리법을 확인하고 옷에 담긴 이야기를 남겨보세요. 크린토피아 IMC 캠페인 발표용 체험입니다.">
+  <meta name="description" content="아끼는 옷의 관리법을 보고 사연을 남기면 수거·배달 체험 쿠폰을 받을 수 있어요. 크린토피아 IMC 캠페인 발표용 체험입니다.">
   <title>당신의 옷 이야기 | 크린토피아 캠페인</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./pretendard-campaign.woff?v=coupon-benefit" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./campaign.css?v=scroll-polish">
+  <link rel="stylesheet" href="./campaign.css?v=story-qr">
   <script defer src="./campaign-config.js"></script>
   <script defer src="./care.js"></script>
-  <script defer src="./app.js?v=scroll-polish"></script>
+  <script defer src="./app.js?v=story-qr"></script>
 </head>
 <body>
   <!-- Lucide 0.468.0 · see Lucide-LICENSE.txt -->
@@ -55,7 +55,7 @@
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="header"><div class="wrap bar">
     <a class="brand" href="#home"><img src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54"></a>
-    <nav aria-label="캠페인 메뉴"><a href="#care">옷 관리법</a><a href="#story">사연 남기기</a><a href="#delivery">수거·배달</a></nav>
+    <nav aria-label="캠페인 메뉴"><a href="#care">옷 관리법</a><a href="#story-input-area">사연 남기기</a><a href="#delivery">수거·배달</a></nav>
     <span class="demo-label">발표용 체험</span>
     <button class="text-btn header-coupon" id="my-coupon" type="button" hidden>내 쿠폰</button>
   </div></header>
@@ -64,12 +64,15 @@
     <section class="hero" id="home" aria-labelledby="hero-title"><div class="wrap hero-layout">
       <div class="hero-copy">
         <p class="kicker">내 곁의 친근한 세탁 전문가</p>
-        <h1 id="hero-title">당신의 옷에는,<br>당신의 이야기가<br class="large-only"> <span>있습니다.</span></h1>
-        <p class="lead hero-benefit">아끼는 옷 이야기를 한두 줄 남기면<br><strong>다음 수거·배달 할인 쿠폰</strong>을 드려요.</p>
-        <div class="hero-actions"><a class="btn primary" href="#story">사연 남기고 쿠폰 받기</a><a class="btn outline" href="#care">내 옷 관리법 보기</a></div>
+        <h1 id="hero-title">이 옷에는 어떤<br><span>이야기가 있나요?</span></h1>
+        <div class="hero-benefit">
+          <svg class="lucide-icon" aria-hidden="true" focusable="false" width="24" height="24"><use href="#icon-ticket"></use></svg>
+          <p>사연을 한두 줄 남기면<br><strong>수거·배달 할인 쿠폰</strong>을 바로 드려요.</p>
+        </div>
+        <div class="hero-actions"><a class="btn primary" href="#story-input-area">사연 남기고 쿠폰 받기</a><a class="link-btn" href="#care">내 옷 관리법 보기</a></div>
         <p class="hero-disclaimer">발표 시연용 쿠폰 · 실제 사용 불가</p>
       </div>
-      <figure class="hero-image"><img src="./suit.webp" alt="부드러운 햇빛 아래 옷걸이에 걸린 남색 정장" width="1122" height="1402" fetchpriority="high"><figcaption>아끼는 옷 이야기</figcaption></figure>
+      <figure class="hero-image"><img src="./suit.webp" alt="부드러운 햇빛 아래 옷걸이에 걸린 남색 정장" width="1122" height="1402" fetchpriority="high"></figure>
     </div></section>
 
     <section class="section care-section" id="care" aria-labelledby="care-title"><div class="wrap">
@@ -88,20 +91,20 @@
           <div><dt>건조·보관</dt><dd>형태를 가볍게 펴서 통풍이 잘되는 곳에서 말리고, 완전히 마르면 옷걸이에 보관하세요.</dd></div>
           <div><dt>소재 보호</dt><dd>목과 소매의 얼룩을 세게 문지르지 말고, 표백제는 취급 표시가 허용할 때만 사용하세요.</dd></div>
           <div><dt>전문 세탁</dt><dd>실크 셔츠나 빠지지 않는 얼룩은 소재와 얼룩 종류를 알려주고 상담하세요.</dd></div>
-        </dl><a class="link-btn" id="care-to-story" href="#story">이 옷의 이야기 남기기</a></div>
+        </dl><a class="link-btn" id="care-to-story" href="#story-input-area">이 옷의 사연 남기고 쿠폰 받기</a></div>
       </div>
     </div></section>
 
     <section class="section story-section" id="story" aria-labelledby="story-title"><div class="wrap story-layout">
-      <div class="section-intro reveal"><p class="kicker">옷에 담긴 이야기</p><h2 id="story-title">오래 간직하고<br>싶은 옷이 있나요?</h2><p>어떤 날에 입었는지, 왜 아직 간직하는지 한두 줄로 남겨주세요. 제출하면 다음 수거·배달 체험 쿠폰이 바로 발급돼요.</p>
-        <blockquote class="sample">“첫 면접 날 아버지가 건네주신 정장이에요.<br>입을 때마다 그날의 응원이 생각나요.”</blockquote>
+      <div class="section-intro reveal"><p class="kicker">옷에 담긴 이야기</p><h2 id="story-title">오래 간직하고<br>싶은 옷이 있나요?</h2><p>어떤 날에 입었는지, 왜 아직 간직하는지 한두 줄로 남겨주세요.</p>
       </div>
-      <div class="form-card reveal" id="story-input-area">
-        <form id="story-form" novalidate>
-          <div class="form-top"><h3>나의 이야기</h3><button id="use-example" class="text-btn" type="button">예시로 작성하기</button></div>
-          <div class="field"><label for="story-heading">이야기 제목</label><input id="story-heading" maxlength="40" required placeholder="예. 첫 면접에서 입었던 정장" aria-describedby="title-error"><p id="title-error" class="error" role="alert" hidden>이야기 제목을 입력해주세요.</p></div>
+      <div class="form-card reveal" id="story-input-area" tabindex="-1">
+        <form id="story-form" aria-labelledby="form-title" novalidate>
+          <h3 id="form-title">나의 옷 이야기 남기기</h3>
           <div class="field"><label for="story-garment">의류 종류</label><select id="story-garment" name="garment" required><option>셔츠</option><option>니트</option><option>코트</option><option>패딩</option><option selected>정장</option><option>데님</option><option>그 밖의 옷</option></select></div>
-          <div class="field"><label for="story-text">옷에 담긴 추억과 사연</label><textarea id="story-text" name="story" minlength="5" maxlength="300" rows="4" required aria-describedby="story-guidance story-error" placeholder="예. 부모님이 선물해주신 코트예요. 추운 날 입으면 그때가 생각나요."></textarea><div class="field-meta"><span id="story-guidance">5자 이상 적어주세요.</span><span><span id="char-count">0</span> / 300</span></div><p id="story-error" class="error" role="alert" hidden></p></div>
+          <div class="field"><label for="story-text">옷에 담긴 추억과 사연</label><textarea id="story-text" name="story" minlength="5" maxlength="300" rows="3" required aria-describedby="story-guidance story-error" placeholder="그 옷을 입었던 날을 떠올려 보세요."></textarea><div class="field-meta"><span id="story-guidance">한두 줄이면 충분해요. (5자 이상)</span><span><span id="char-count">0</span> / 300</span></div><p id="story-error" class="error" role="alert" hidden></p></div>
+          <fieldset class="story-examples"><legend>예시로 채우기</legend><div><button data-story-example="정장" type="button" aria-label="면접 정장 사연 예시 넣기">면접 정장</button><button data-story-example="코트" type="button" aria-label="선물 받은 코트 사연 예시 넣기">선물 받은 코트</button><button data-story-example="셔츠" type="button" aria-label="졸업식 셔츠 사연 예시 넣기">졸업식 셔츠</button></div><p class="hint" id="example-feedback" role="status"></p></fieldset>
+          <details class="optional-title" id="optional-title"><summary>이야기 제목 추가 <span>(선택)</span></summary><div class="field"><label class="visually-hidden" for="story-heading">이야기 제목 (선택)</label><input id="story-heading" maxlength="40" placeholder="예. 첫 면접 날의 정장"></div></details>
           <p class="hint form-note">이름이나 연락처는 적지 말아주세요. 사연은 이 브라우저에만 저장되며 서버로 전송되지 않아요.</p>
           <button class="btn primary stretch" type="submit">사연 남기고 체험 쿠폰 받기</button>
         </form>
@@ -122,7 +125,7 @@
     </div></section>
 
     <section class="section coupon-section" id="coupon" aria-labelledby="coupon-section-title"><div class="wrap coupon-layout">
-      <div class="section-intro reveal"><p class="kicker">다음 만남을 위한 혜택</p><h2 id="coupon-section-title">다시 맡기는 날에<br>꺼내 쓰는 쿠폰.</h2><p id="coupon-status" aria-live="polite">사연을 남기면 다음 수거·배달 시연용 할인 쿠폰을 받을 수 있어요.</p><a href="#story" id="coupon-start" class="btn primary">사연 남기고 쿠폰 받기</a><button id="view-coupon" class="btn primary" type="button" hidden>내 체험 쿠폰 열기</button></div>
+      <div class="section-intro reveal"><p class="kicker">다음 만남을 위한 혜택</p><h2 id="coupon-section-title">다시 맡기는 날에<br>꺼내 쓰는 쿠폰.</h2><p id="coupon-status" aria-live="polite">사연을 남기면 다음 수거·배달 시연용 할인 쿠폰을 받을 수 있어요.</p><a href="#story-input-area" id="coupon-start" class="btn primary">사연 남기고 쿠폰 받기</a><button id="view-coupon" class="btn primary" type="button" hidden>내 체험 쿠폰 열기</button></div>
       <div class="coupon-preview reveal" aria-label="수거·배달 체험 쿠폰 미리보기"><p>크린토피아</p><h3>다음 수거·배달<br><span data-benefit>할인 쿠폰</span></h3><div>발표 시연용 · 실제 사용 불가</div></div>
     </div></section>
 
@@ -141,10 +144,11 @@
   <footer class="footer"><div class="wrap footer-layout"><div><img class="footer-logo" src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54" loading="lazy"><p>마케팅커뮤니케이션 수업의 비공식 캠페인 시연입니다.<br>실제 주문·기부·할인은 발생하지 않습니다.</p></div><div class="footer-actions"><button class="text-btn" id="share-link" type="button">사이트 주소 복사</button><button class="text-btn" id="clear-data" type="button" hidden>내 체험 기록 지우기</button></div></div></footer>
 
   <dialog id="coupon-dialog" aria-labelledby="coupon-title"><button class="close" data-close="coupon-dialog" type="button" aria-label="쿠폰 닫기">×</button>
-    <p class="kicker">아끼는 옷 이야기</p><h2 id="coupon-title">체험 쿠폰 발급 완료</h2><p class="dialog-intro">다음 만남을 위한 쿠폰을 준비했어요.</p>
+    <p class="kicker">아끼는 옷 이야기</p><h2 id="coupon-title" tabindex="-1" autofocus>체험 쿠폰 발급 완료</h2>
     <div class="ticket coupon-preview"><img src="./cleantopia-logo.png" alt="크린토피아" width="200" height="54"><h3>다음 수거·배달<br><span data-benefit>할인 쿠폰</span></h3><div><code id="coupon-code"></code><br>발표 시연용 · 실제 사용 불가</div></div>
     <div class="dialog-buttons"><button id="save-coupon" class="btn primary" type="button">쿠폰 이미지 저장</button><button id="copy-coupon" class="btn outline" type="button">쿠폰 코드 복사</button></div>
     <p id="coupon-feedback" class="hint" role="status"></p>
+    <div class="coupon-impact"><svg class="lucide-icon" aria-hidden="true" focusable="false" width="22" height="22"><use href="#icon-heart-handshake"></use></svg><p><strong>러브클리닝 캠페인 제안</strong>이 쿠폰을 쓴 주문이 완료되면 크린토피아가 이웃의 세탁을 지원하는 방식이에요.</p></div>
     <button class="text-btn" id="try-order" type="button">쿠폰 사용 흐름 체험하기</button>
     <div class="order-box" id="order-demo" hidden><h3 id="order-title" tabindex="-1">다음 수거·배달 주문</h3><p>쿠폰을 쓴 주문이 완료되면 회사의 세탁 지원으로 이어지는 제안이에요.</p><button class="btn primary stretch" id="complete-order" type="button">주문 완료 체험하기</button></div>
     <div class="order-box" id="order-complete" hidden><h3 id="order-complete-title" tabindex="-1">주문 완료를 체험했어요</h3><p>제안한 캠페인에서는 이 시점에 기업의 러브클리닝 지원으로 이어져요.</p><p class="hint">시연 화면으로 실제 적립·기부는 발생하지 않습니다.</p></div>

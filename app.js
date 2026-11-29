@@ -5,13 +5,20 @@
   const byId = id => document.getElementById(id);
   const form = byId('story-form');
   const titleInput = byId('story-heading');
+  const optionalTitle = byId('optional-title');
   const storyInput = byId('story-text');
   const garmentInput = byId('story-garment');
+  const exampleFeedback = byId('example-feedback');
   const couponDialog = byId('coupon-dialog');
   const clearDialog = byId('clear-dialog');
   const logo = document.querySelector('.brand img');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const discount = window.CLEANTOPIA_CAMPAIGN.discountWon;
+  const examples = {
+    정장: '첫 면접 날 아버지가 건네주신 정장이에요. 입을 때마다 그날의 응원이 생각나요.',
+    코트: '부모님이 선물해주신 코트예요. 추운 날 입으면 그날의 따뜻한 마음이 떠올라요.',
+    셔츠: '졸업식 날 가족과 사진을 찍을 때 입은 셔츠예요. 옷장을 열면 그날의 웃음이 생각나요.'
+  };
   const benefit = Number.isSafeInteger(discount) && discount > 0
     ? new Intl.NumberFormat('ko-KR').format(discount) + '원 할인'
     : '할인 쿠폰';
@@ -33,7 +40,7 @@
       const validGarment = Array.from(garmentInput.options).some(option => option.value === garment);
       return {
         version: 1,
-        title: typeof saved.title === 'string' && saved.title.trim() ? saved.title.slice(0, 40) : '내 옷에 담긴 이야기',
+        title: typeof saved.title === 'string' ? saved.title.trim().slice(0, 40) : '',
         garment: validGarment ? garment : '그 밖의 옷',
         story: saved.story,
         code: saved.code,
@@ -58,10 +65,6 @@
     const bytes = new Uint8Array(3);
     window.crypto.getRandomValues(bytes);
     return 'STORY-DEMO-' + Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
-  }
-
-  function scrollTo(element) {
-    element.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
   }
 
   function showToast(message) {
@@ -89,7 +92,7 @@
       }
       return;
     }
-    byId('saved-title').textContent = record.title;
+    byId('saved-title').textContent = record.title || '내 옷에 담긴 이야기';
     byId('saved-garment').textContent = record.garment;
     byId('saved-story').textContent = record.story;
     byId('coupon-code').textContent = record.code;
@@ -102,39 +105,27 @@
     byId('char-count').textContent = storyInput.value.length;
     storyInput.removeAttribute('aria-invalid');
     byId('story-error').hidden = true;
+    exampleFeedback.textContent = '';
   }
 
-  function updateTitleInput() {
-    titleInput.removeAttribute('aria-invalid');
-    byId('title-error').hidden = true;
-  }
-
-  titleInput.addEventListener('input', updateTitleInput);
   storyInput.addEventListener('input', updateStoryInput);
-  byId('use-example').addEventListener('click', () => {
-    const examples = {
-      셔츠: ['졸업식에서 입었던 셔츠', '졸업식 날 가족과 사진을 찍을 때 입은 셔츠예요. 옷장을 열면 그날의 웃음이 생각나요.'],
-      코트: ['부모님께 선물 받은 코트', '첫 겨울에 부모님이 선물해주신 코트예요. 추운 날 입으면 그날의 따뜻한 마음이 떠올라요.'],
-      정장: ['첫 면접에서 입었던 정장', '첫 면접 날 아버지가 건네주신 정장이에요. 입을 때마다 그날의 응원이 생각나요.'],
-      '그 밖의 옷': ['함께한 여행의 추억', '소중한 사람과 여행할 때 즐겨 입던 옷이에요. 옷을 꺼낼 때마다 그때의 풍경이 떠올라요.']
-    };
-    const [title, story] = examples[garmentInput.value] || examples['그 밖의 옷'];
-    titleInput.value = title;
-    storyInput.value = story;
-    updateTitleInput();
-    updateStoryInput();
-    titleInput.focus({ preventScroll: true });
-  });
+  for (const button of document.querySelectorAll('[data-story-example]')) {
+    button.addEventListener('click', () => {
+      if (storyInput.value.trim() && !Object.values(examples).includes(storyInput.value)) {
+        exampleFeedback.textContent = '작성 중인 사연을 그대로 두었어요.';
+        return;
+      }
+      const garment = button.dataset.storyExample;
+      garmentInput.value = garment;
+      storyInput.value = examples[garment];
+      updateStoryInput();
+      exampleFeedback.textContent = garment + ' 사연 예시를 넣었어요.';
+    });
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const title = titleInput.value.trim();
+    const title = titleInput.value.trim().slice(0, 40);
     const story = storyInput.value.trim();
-    if (!title || title.length > 40) {
-      byId('title-error').hidden = false;
-      titleInput.setAttribute('aria-invalid', 'true');
-      titleInput.focus();
-      return;
-    }
     if (story.length < 5 || story.length > 300) {
       byId('story-error').textContent = '사연을 5자 이상, 300자 이내로 적어주세요.';
       byId('story-error').hidden = false;
@@ -145,18 +136,18 @@
     record = { version: 1, title, garment: garmentInput.value, story, code: record?.code || newCode(), orderDone: record?.orderDone || false };
     saveRecord();
     renderRecord();
-    byId('success-title').focus({ preventScroll: true });
-    scrollTo(byId('story-input-area'));
+    byId('success-title').focus();
+    showCoupon();
   });
   byId('edit-story').addEventListener('click', () => {
     form.hidden = false;
     byId('story-success').hidden = true;
     titleInput.value = record.title;
+    optionalTitle.open = Boolean(record.title);
     storyInput.value = record.story;
     garmentInput.value = record.garment;
-    updateTitleInput();
     updateStoryInput();
-    titleInput.focus();
+    byId('story-input-area').focus();
   });
 
   function openDialog(dialog) {
@@ -211,7 +202,7 @@
     record = null;
     saveRecord();
     form.reset();
-    updateTitleInput();
+    optionalTitle.open = false;
     updateStoryInput();
     clearDialog.close();
     renderRecord();
